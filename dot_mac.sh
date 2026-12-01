@@ -22,7 +22,7 @@ fi
 ln -s ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/themes/spaceship-prompt/spaceship.zsh-theme ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/themes/spaceship.zsh-theme
 
 # Copy .zshrc
-cp -rf .zshrc ~/.zshrc
+cp -f zshrc/mac ~/.zshrc
 
 # Copy .tmux.conf.local
 cp -rf .tmux.conf.local ~/.tmux.conf.local
@@ -34,8 +34,8 @@ ln -s -f .tmux/.tmux.conf
 git config --global user.email "dhtocks@naver.com"
 git config --global user.name "newfull5"
 
-# For save hugginface hub credential
-git config --global credential.helper store
+# Store git credentials (incl. huggingface hub) in macOS Keychain, not plaintext
+git config --global credential.helper osxkeychain
 
 # vscode as git commit editor
 git config --global core.editor "code --wait"
